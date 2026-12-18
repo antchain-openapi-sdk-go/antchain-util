@@ -1,6 +1,7 @@
 package service
 
 import (
+	"encoding/hex"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -54,8 +55,11 @@ func Test_HasError(t *testing.T) {
 }
 
 func Test_GetNonce(t *testing.T) {
-	res := GetNonce()
-	utils.AssertEqual(t, len(tea.StringValue(res)), 32)
+	res := tea.StringValue(GetNonce())
+	utils.AssertEqual(t, len(res), 32)
+	if _, err := hex.DecodeString(res); err != nil {
+		t.Fatalf("nonce is not hexadecimal: %v", err)
+	}
 }
 
 func Test_ParseUploadHeaders(t *testing.T) {

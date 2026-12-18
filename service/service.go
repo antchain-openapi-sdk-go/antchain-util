@@ -19,7 +19,7 @@ import (
 	ossutil "github.com/alibabacloud-go/tea-oss-utils/service"
 	util "github.com/alibabacloud-go/tea-utils/service"
 	"github.com/alibabacloud-go/tea/tea"
-	uuid "github.com/satori/go.uuid"
+	"github.com/google/uuid"
 )
 
 /**
@@ -153,7 +153,7 @@ func ParseUploadHeaders(headers interface{}) map[string]*string {
  * @return the nonce string
  */
 func GetNonce() *string {
-	uuid := uuid.NewV1().String()
+	uuid := uuid.New().String()
 	return tea.String(strings.ReplaceAll(uuid, "-", ""))
 }
 
